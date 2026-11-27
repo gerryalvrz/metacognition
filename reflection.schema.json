@@ -1,0 +1,46 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Metacognition reflection v0.1",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "lessons"
+  ],
+  "properties": {
+    "lessons": {
+      "type": "array",
+      "maxItems": 3,
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "lesson",
+          "status"
+        ],
+        "properties": {
+          "lesson": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 240
+          },
+          "status": {
+            "enum": [
+              "tentative",
+              "observed"
+            ]
+          },
+          "experienceRefs": {
+            "type": "array",
+            "maxItems": 3,
+            "uniqueItems": true,
+            "items": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 128
+            }
+          }
+        }
+      }
+    }
+  }
+}
